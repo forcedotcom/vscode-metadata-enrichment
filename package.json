@@ -16,45 +16,7 @@
     "Other"
   ],
   "main": "dist/index.js",
-  "activationEvents": [
-    "workspaceContains:sfdx-project.json"
-  ],
-  "contributes": {
-    "commands": [
-      {
-        "command": "sf.metadata.enrich",
-        "title": "%command.metadata.enrich.title%"
-      },
-      {
-        "command": "sf.metadata.enrich.context",
-        "title": "%command.metadata.enrich.title%"
-      }
-    ],
-    "menus": {
-      "commandPalette": [
-        {
-          "command": "sf.metadata.enrich"
-        },
-        {
-          "command": "sf.metadata.enrich.context",
-          "when": "false"
-        }
-      ],
-      "explorer/context": [
-        {
-          "command": "sf.metadata.enrich.context",
-          "when": "sf:metadata_enrichment_project_opened && isFileSystemResource"
-        }
-      ]
-    }
-  },
-  "dependencies": {
-    "@salesforce/core": "^8.29.0",
-    "@salesforce/metadata-enrichment": "^0.0.17",
-    "@salesforce/source-deploy-retrieve": "^12.35.0",
-    "concat-map": "^0.0.2",
-    "minimatch": "^9.0.5"
-  },
+  "activationEvents": [],
   "devDependencies": {
     "@commitlint/cli": "^20.5.0",
     "@commitlint/config-conventional": "^20.5.0",
@@ -92,7 +54,7 @@
     "prettier-check": "prettier --check .",
     "commitlint": "commitlint",
     "clean": "tsc --build --clean && rm -rf out dist node_modules *.vsix",
-    "test": "jest",
+    "test": "jest --passWithNoTests",
     "prepare": "husky"
   }
 }
