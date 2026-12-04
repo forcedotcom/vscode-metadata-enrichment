@@ -69,6 +69,11 @@ jobs:
     needs: resolve-version
     runs-on: ubuntu-latest
     environment: publish
+    permissions:
+      contents: read
+      # ovsx exchanges this token for a short-lived Open VSX publish token
+      # (--trusted-publishing below) -- no PAT stored.
+      id-token: write
     env:
       RELEASE_VERSION: ${{ needs.resolve-version.outputs.version }}
     steps:
@@ -87,7 +92,5 @@ jobs:
           mkdir ./extensions
           gh release download "v$RELEASE_VERSION" -D ./extensions
       - name: Publish to Open VSX
-        env:
-          IDEE_OVSX_PAT: ${{ secrets.IDEE_OVSX_PAT }}
         run: |
-          find ./extensions -name "*.vsix" -exec npx ovsx publish --skip-duplicate {} -p "$IDEE_OVSX_PAT" \;
+          find ./extensions -name "*.vsix" -exec npx ovsx publish --skip-duplicate --trusted-publishing {} \;
